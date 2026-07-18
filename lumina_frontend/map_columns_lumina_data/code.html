@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Data | Column Mapping</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "on-secondary-container": "#5e6462",
+                    "primary-container": "#5a7d5d",
+                    "secondary-fixed": "#dfe4e1",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#456648",
+                    "secondary-container": "#dce1de",
+                    "primary-fixed-dim": "#abd0ab",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#424841",
+                    "outline-variant": "#c2c8bf",
+                    "on-background": "#0b1c30",
+                    "inverse-primary": "#abd0ab",
+                    "on-primary-container": "#f7fff2",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#e5eeff",
+                    "inverse-surface": "#213145",
+                    "primary": "#426446",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#2d4e32",
+                    "on-surface": "#0b1c30",
+                    "secondary": "#5a605d",
+                    "outline": "#727971",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary-fixed": "#171d1b",
+                    "secondary-fixed-dim": "#c2c8c5",
+                    "on-tertiary-fixed": "#111f13",
+                    "tertiary-fixed-dim": "#bacbb8",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary": "#506050",
+                    "tertiary-container": "#687968",
+                    "on-tertiary-container": "#f7fff3",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#c6ecc6",
+                    "on-primary-fixed": "#01210a",
+                    "on-tertiary-fixed-variant": "#3b4b3c",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#424846",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed": "#d6e7d3",
+                    "background": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "stack-lg": "32px",
+                    "stack-md": "16px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "mono-data": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "mono-data": ["13px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .stepper-line {
+            height: 2px;
+            flex-grow: 1;
+            background: #dfe4e1;
+            margin: 0 16px;
+        }
+        .stepper-line.active {
+            background: #426446;
+        }
+        
+        /* Smooth transitions for interactions */
+        .interactive-row:hover {
+            background-color: #f8f9ff;
+        }
+        
+        /* Glassmorphism subtle effect for the floating container */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-white">
+<!-- Sidebar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-stack-md px-stack-sm bg-surface dark:bg-surface-dim border-r border-outline-variant dark:border-outline z-50">
+<div class="mb-stack-lg px-4 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+</div>
+<span class="font-display text-headline-md font-bold text-primary dark:text-inverse-primary">Lumina Data</span>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container dark:bg-primary-container text-on-secondary-container dark:text-on-primary-container font-semibold rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="font-body-md">Upload</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-secondary dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4 py-4 border-t border-outline-variant flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a data operations manager in a corporate office setting, high-key lighting, focused look, professional attire, soft neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAznYZBzMLENx2c8xbvVA318spyFLPhiA5VBBECn6f8MHI2hbY4vZBceBymarj4jKYJ0SJpshZgLL-kmoNB9HtNTmmHl1rA45kEvwUDm6UwwKJj8ehaRwMQI4-BaK6NrDHxpgvYMk28lktgX5PhBuqbDGfPgX6sdrZpb1GeR3GHF0uXPeYoeZVmRmqFvtSrt0H8_XKG_IE78LT9m8ry_oqqj2gBqqmOTuLxn56klXXU594KBAxDkUKd-rXpDfLrvRQR1HsaNvxJi_uc"/>
+</div>
+<div class="flex flex-col">
+<span class="text-body-sm font-semibold">Alex Chen</span>
+<span class="text-[11px] text-outline">Data Ops Lead</span>
+</div>
+</div>
+</aside>
+<!-- Top App Bar (Shared Component) -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-[calc(100%-16rem)] ml-64 docked full-width top-0 sticky z-40 bg-surface-container-lowest dark:bg-surface border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-stack-md">
+<h1 class="font-headline-lg text-headline-lg font-black text-primary dark:text-inverse-primary">Data Mapping</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<a class="font-body-md hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="font-body-md text-primary border-b-2 border-primary pb-1" href="#">Workspaces</a>
+</div>
+<div class="flex items-center gap-2 border-l border-outline-variant pl-6">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 p-margin-desktop bg-background min-h-screen">
+<div class="max-w-[1100px] mx-auto space-y-stack-lg">
+<!-- Top Section: Progress Stepper -->
+<section class="flex items-center justify-between px-12 py-6 bg-surface-container-lowest rounded-xl border border-outline-variant">
+<div class="flex flex-col items-center gap-2 group">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="font-label-md text-primary uppercase">Upload</span>
+</div>
+<div class="stepper-line active"></div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold">2</div>
+<span class="font-label-md text-primary uppercase">Mapping</span>
+</div>
+<div class="stepper-line"></div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant text-outline flex items-center justify-center font-bold">3</div>
+<span class="font-label-md text-outline uppercase">Preview</span>
+</div>
+<div class="stepper-line"></div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant text-outline flex items-center justify-center font-bold">4</div>
+<span class="font-label-md text-outline uppercase">Import</span>
+</div>
+</section>
+<!-- Middle Section: Mapping Table -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Match Columns</h2>
+<p class="text-body-sm text-outline">Identify which file columns belong to the specific database fields.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-body-sm font-semibold text-secondary hover:bg-surface-container-high transition-colors">
+                            Auto-detect
+                        </button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#F1F5F9] border-b border-outline-variant">
+<tr>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">File Column (Source)</th>
+<th class="px-2 py-4"></th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider">Database Field (Destination)</th>
+<th class="px-6 py-4 font-label-md text-on-surface-variant uppercase tracking-wider text-center">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="interactive-row group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-body-md font-semibold text-on-surface">cust_id_ref</span>
+<span class="text-xs text-outline font-mono-data">Example: "100293"</span>
+</div>
+</td>
+<td class="px-2 py-5 text-outline">
+<span class="material-symbols-outlined text-[18px]">trending_flat</span>
+</td>
+<td class="px-6 py-5">
+<select class="w-full max-w-xs bg-surface-container-low border border-outline-variant rounded-lg text-body-md px-4 py-2 focus:ring-2 focus:ring-primary-container focus:border-primary transition-all outline-none">
+<option selected="" value="customer_id">customer_id</option>
+<option value="account_no">account_no</option>
+<option value="email">email</option>
+<option value="ignore">-- Skip Column --</option>
+</select>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded bg-[#F0FDF4] text-[#166534] text-[10px] font-bold uppercase tracking-widest border border-[#DCFCE7]">Matched</span>
+</td>
+</tr>
+<tr class="interactive-row group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-body-md font-semibold text-on-surface">full_name</span>
+<span class="text-xs text-outline font-mono-data">Example: "Sarah Jenkins"</span>
+</div>
+</td>
+<td class="px-2 py-5 text-outline">
+<span class="material-symbols-outlined text-[18px]">trending_flat</span>
+</td>
+<td class="px-6 py-5">
+<select class="w-full max-w-xs bg-surface-container-low border border-outline-variant rounded-lg text-body-md px-4 py-2 focus:ring-2 focus:ring-primary-container focus:border-primary transition-all outline-none">
+<option disabled="" value="">Select target...</option>
+<option value="first_name">first_name</option>
+<option selected="" value="full_name">full_name</option>
+<option value="last_name">last_name</option>
+<option value="ignore">-- Skip Column --</option>
+</select>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded bg-[#F0FDF4] text-[#166534] text-[10px] font-bold uppercase tracking-widest border border-[#DCFCE7]">Matched</span>
+</td>
+</tr>
+<tr class="interactive-row group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-body-md font-semibold text-on-surface">trans_date_iso</span>
+<span class="text-xs text-outline font-mono-data">Example: "2023-10-24"</span>
+</div>
+</td>
+<td class="px-2 py-5 text-outline">
+<span class="material-symbols-outlined text-[18px]">trending_flat</span>
+</td>
+<td class="px-6 py-5">
+<select class="w-full max-w-xs bg-surface-container-low border border-outline-variant rounded-lg text-body-md px-4 py-2 focus:ring-2 focus:ring-primary-container focus:border-primary transition-all outline-none border-primary">
+<option selected="" value="transaction_date">transaction_date</option>
+<option value="created_at">created_at</option>
+<option value="ignore">-- Skip Column --</option>
+</select>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded bg-[#FFFBEB] text-[#92400E] text-[10px] font-bold uppercase tracking-widest border border-[#FEF3C7]">Review</span>
+</td>
+</tr>
+<tr class="interactive-row group">
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-body-md font-semibold text-on-surface text-error">null_field_01</span>
+<span class="text-xs text-outline font-mono-data">Example: "[Empty]"</span>
+</div>
+</td>
+<td class="px-2 py-5 text-outline">
+<span class="material-symbols-outlined text-[18px]">trending_flat</span>
+</td>
+<td class="px-6 py-5">
+<select class="w-full max-w-xs bg-surface-container-low border border-outline-variant rounded-lg text-body-md px-4 py-2 focus:ring-2 focus:ring-primary-container focus:border-primary transition-all outline-none">
+<option selected="" value="ignore">-- Skip Column --</option>
+<option value="note">note</option>
+<option value="metadata">metadata</option>
+</select>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="inline-flex items-center px-2 py-1 rounded bg-surface-container-highest text-secondary text-[10px] font-bold uppercase tracking-widest border border-outline-variant">Ignored</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Section: Data Preview -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-md text-headline-md text-on-surface">Data Preview</h2>
+<span class="text-xs bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full">First 5 rows</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-x-auto shadow-sm">
+<table class="w-full text-left border-collapse min-w-[800px]">
+<thead class="bg-surface-container border-b border-outline-variant">
+<tr>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">cust_id_ref</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">full_name</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">trans_date_iso</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">amount_usd</th>
+<th class="px-4 py-3 font-label-md text-on-surface-variant uppercase">location_tag</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-mono-data text-xs">
+<tr>
+<td class="px-4 py-3 text-secondary">100293</td>
+<td class="px-4 py-3 text-on-surface">Sarah Jenkins</td>
+<td class="px-4 py-3 text-secondary">2023-10-24</td>
+<td class="px-4 py-3 text-primary font-bold">$1,240.50</td>
+<td class="px-4 py-3 text-secondary">San Francisco, CA</td>
+</tr>
+<tr>
+<td class="px-4 py-3 text-secondary">100294</td>
+<td class="px-4 py-3 text-on-surface">Michael Rodriguez</td>
+<td class="px-4 py-3 text-secondary">2023-10-24</td>
+<td class="px-4 py-3 text-primary font-bold">$450.00</td>
+<td class="px-4 py-3 text-secondary">Austin, TX</td>
+</tr>
+<tr>
+<td class="px-4 py-3 text-secondary">100295</td>
+<td class="px-4 py-3 text-on-surface">Linda Park</td>
+<td class="px-4 py-3 text-secondary">2023-10-25</td>
+<td class="px-4 py-3 text-primary font-bold">$2,100.99</td>
+<td class="px-4 py-3 text-secondary">Seattle, WA</td>
+</tr>
+<tr>
+<td class="px-4 py-3 text-secondary">100296</td>
+<td class="px-4 py-3 text-on-surface">James Wilson</td>
+<td class="px-4 py-3 text-secondary">2023-10-25</td>
+<td class="px-4 py-3 text-primary font-bold">$125.40</td>
+<td class="px-4 py-3 text-secondary">Chicago, IL</td>
+</tr>
+<tr>
+<td class="px-4 py-3 text-secondary">100297</td>
+<td class="px-4 py-3 text-on-surface">Emily Davis</td>
+<td class="px-4 py-3 text-secondary">2023-10-26</td>
+<td class="px-4 py-3 text-primary font-bold">$890.00</td>
+<td class="px-4 py-3 text-secondary">New York, NY</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Sticky Footer Actions -->
+<div class="fixed bottom-0 left-64 right-0 p-6 glass-card flex justify-between items-center z-30">
+<button class="flex items-center gap-2 text-secondary hover:text-primary transition-all font-semibold">
+<span class="material-symbols-outlined">arrow_back</span>
+<span>Back to Upload</span>
+</button>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 border border-primary text-primary rounded-lg font-semibold hover:bg-primary/5 transition-all">
+                        Save Mapping Template
+                    </button>
+<button class="px-8 py-2.5 bg-primary text-white rounded-lg font-bold flex items-center gap-2 hover:bg-primary-container transition-all shadow-md active:scale-95">
+<span>Next: Validate &amp; Preview</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Spacer for sticky footer -->
+<div class="h-32"></div>
+</div>
+</main>
+<!-- Contextual Toast Notification (Simulated) -->
+<div class="fixed top-20 right-8 transform translate-x-[150%] transition-transform duration-500 ease-out z-50" id="toast">
+<div class="bg-surface-container-lowest border-l-4 border-primary shadow-lg p-4 rounded-lg flex items-start gap-4 min-w-[320px]">
+<div class="text-primary mt-1">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<div class="flex flex-col">
+<span class="text-body-md font-bold text-on-surface">Auto-mapping Successful</span>
+<span class="text-body-sm text-outline">3 out of 5 columns were automatically matched based on your last workspace.</span>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="hideToast()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<script>
+        // Micro-interactions
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.style.transform = 'translateX(0)';
+            setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.style.transform = 'translateX(150%)';
+        }
+
+        // Show toast on page load for interactive feel
+        window.onload = () => {
+            setTimeout(showToast, 1000);
+        };
+
+        // Select interaction animation
+        document.querySelectorAll('select').forEach(sel => {
+            sel.addEventListener('change', function() {
+                const row = this.closest('tr');
+                const status = row.querySelector('.tracking-widest');
+                if(this.value === 'ignore') {
+                    status.innerText = 'Ignored';
+                    status.className = 'inline-flex items-center px-2 py-1 rounded bg-surface-container-highest text-secondary text-[10px] font-bold uppercase tracking-widest border border-outline-variant';
+                } else {
+                    status.innerText = 'Matched';
+                    status.className = 'inline-flex items-center px-2 py-1 rounded bg-[#F0FDF4] text-[#166534] text-[10px] font-bold uppercase tracking-widest border border-[#DCFCE7]';
+                }
+            });
+        });
+    </script>
+</body></html>

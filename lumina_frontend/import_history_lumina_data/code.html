@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Data - Import History &amp; Logs</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-highest": "#d3e4fe",
+                    "surface": "#f8f9ff",
+                    "on-secondary-container": "#5e6462",
+                    "primary-container": "#5a7d5d",
+                    "secondary-fixed": "#dfe4e1",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#456648",
+                    "secondary-container": "#dce1de",
+                    "primary-fixed-dim": "#abd0ab",
+                    "error-container": "#ffdad6",
+                    "on-surface-variant": "#424841",
+                    "outline-variant": "#c2c8bf",
+                    "on-background": "#0b1c30",
+                    "inverse-primary": "#abd0ab",
+                    "on-primary-container": "#f7fff2",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary": "#ffffff",
+                    "surface-container": "#e5eeff",
+                    "inverse-surface": "#213145",
+                    "primary": "#426446",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#2d4e32",
+                    "on-surface": "#0b1c30",
+                    "secondary": "#5a605d",
+                    "outline": "#727971",
+                    "surface-dim": "#cbdbf5",
+                    "on-secondary-fixed": "#171d1b",
+                    "secondary-fixed-dim": "#c2c8c5",
+                    "on-tertiary-fixed": "#111f13",
+                    "tertiary-fixed-dim": "#bacbb8",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary": "#506050",
+                    "tertiary-container": "#687968",
+                    "on-tertiary-container": "#f7fff3",
+                    "surface-variant": "#d3e4fe",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#c6ecc6",
+                    "on-primary-fixed": "#01210a",
+                    "on-tertiary-fixed-variant": "#3b4b3c",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#424846",
+                    "inverse-on-surface": "#eaf1ff",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#eff4ff",
+                    "tertiary-fixed": "#d6e7d3",
+                    "background": "#f8f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "stack-lg": "32px",
+                    "stack-md": "16px",
+                    "margin-desktop": "40px",
+                    "unit": "4px",
+                    "container-max": "1440px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "display": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "mono-data": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "mono-data": ["13px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen">
+<!-- SideNavBar Anchor -->
+<nav class="fixed left-0 top-0 h-screen w-64 bg-surface border-r border-outline-variant flex flex-col py-stack-md px-stack-sm z-50">
+<div class="flex items-center gap-stack-sm px-stack-sm mb-stack-lg">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display text-body-lg font-bold text-primary">Lumina Data</span>
+<span class="text-[10px] uppercase tracking-wider text-secondary font-semibold">Data Operations</span>
+</div>
+</div>
+<div class="flex flex-col gap-unit">
+<a class="flex items-center gap-stack-sm px-stack-sm py-stack-sm rounded-lg text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="font-body-md">Upload</span>
+</a>
+<a class="flex items-center gap-stack-sm px-stack-sm py-stack-sm rounded-lg bg-secondary-container text-on-secondary-container font-semibold transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-body-md">History</span>
+</a>
+<a class="flex items-center gap-stack-sm px-stack-sm py-stack-sm rounded-lg text-secondary hover:bg-surface-container-high transition-colors cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</div>
+<div class="mt-auto px-stack-sm">
+<div class="p-stack-md bg-surface-container-low rounded-xl border border-outline-variant">
+<p class="text-xs font-semibold text-primary mb-1">Storage Status</p>
+<div class="w-full bg-outline-variant h-1 rounded-full overflow-hidden mb-2">
+<div class="bg-primary h-full w-2/3"></div>
+</div>
+<p class="text-[10px] text-on-surface-variant">64.2 GB of 100 GB used</p>
+</div>
+</div>
+</nav>
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-margin-desktop z-40">
+<div class="flex items-center gap-stack-md">
+<h1 class="font-headline-md text-primary">History &amp; Logs</h1>
+<div class="flex items-center gap-stack-sm ml-stack-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-body-md" href="#">Dashboard</a>
+<span class="text-outline text-xs">/</span>
+<a class="text-primary border-b-2 border-primary pb-1 font-semibold text-body-md" href="#">Workspaces</a>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="w-10 h-10 flex items-center justify-center text-secondary hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-secondary hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-px h-6 bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-stack-sm cursor-pointer hover:bg-surface-container-high p-1 rounded-lg transition-all">
+<img class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="Professional headshot of a data operations manager, minimalist studio lighting, soft corporate aesthetic, high quality photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcU3YJzIcZerJkBLCApG-UGVoT95hwbfW2hpxjOmSmPhPv_JlyQKm8p-NdZE2g29DKlamaFMgavVLxAS7awNdEDw1T-ntfbrSjc8H6tPGp1EKv8NgF5AoNJjNsT_NDFb8DiU3nea4PRByy2IAN094JcqesZJQ4TAEiknJ8Yk8EwogPp2mGNgWkkXQ4SUcmuY7AuH9oIeXbSX2k8vnQZ0D76F3e-99neDCoC426dCz1vGFIgoq09edgZ4YU1_FWPRrHmHfntx08o40O"/>
+<span class="text-body-sm font-semibold">Alex Rivers</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface">
+<div class="max-w-[1200px] mx-auto p-margin-desktop">
+<!-- Filters & Search Bar Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-stack-md mb-gutter flex flex-wrap items-center justify-between gap-stack-md">
+<div class="flex flex-1 min-w-[300px] items-center gap-stack-sm px-stack-md py-stack-sm bg-surface rounded-lg border border-outline-variant focus-within:ring-2 focus-within:ring-primary/10 focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-body-md outline-none" placeholder="Search by file name or ID..." type="text"/>
+</div>
+<div class="flex items-center gap-stack-sm">
+<div class="relative">
+<select class="appearance-none bg-surface border border-outline-variant rounded-lg px-stack-md py-stack-sm pr-10 text-body-sm font-semibold text-secondary focus:border-primary focus:ring-0 cursor-pointer">
+<option>All Statuses</option>
+<option>Success</option>
+<option>Partial</option>
+<option>Failed</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-outline">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface border border-outline-variant rounded-lg px-stack-md py-stack-sm pr-10 text-body-sm font-semibold text-secondary focus:border-primary focus:ring-0 cursor-pointer">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+<option>Today</option>
+<option>Custom Range</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-outline">calendar_today</span>
+</div>
+<button class="flex items-center gap-2 bg-primary text-white px-stack-md py-stack-sm rounded-lg font-semibold text-body-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Apply Filters
+                    </button>
+</div>
+</div>
+<!-- Stats Overview - Subtle Asymmetric Bento -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-gutter">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md">
+<p class="text-label-md text-outline uppercase tracking-wider mb-1">Total Imports</p>
+<p class="text-display font-bold text-on-surface">1,284</p>
+<p class="text-[10px] text-primary font-semibold mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> +12% this month
+                    </p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md">
+<p class="text-label-md text-outline uppercase tracking-wider mb-1">Success Rate</p>
+<p class="text-display font-bold text-on-surface">94.2%</p>
+<div class="w-full bg-outline-variant h-1 rounded-full mt-3">
+<div class="bg-primary h-full w-[94%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md md:col-span-2 relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-label-md text-outline uppercase tracking-wider mb-1">Data Volume processed</p>
+<p class="text-display font-bold text-on-surface">4.8 TB</p>
+<p class="text-body-sm text-on-surface-variant mt-2">Aggregated across all workspaces</p>
+</div>
+<!-- Subtle background decoration -->
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px] text-primary">database</span>
+</div>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="text-left py-stack-md px-stack-md text-label-md text-secondary uppercase tracking-widest font-bold">File Name</th>
+<th class="text-left py-stack-md px-stack-md text-label-md text-secondary uppercase tracking-widest font-bold">Upload Date</th>
+<th class="text-right py-stack-md px-stack-md text-label-md text-secondary uppercase tracking-widest font-bold">Total Rows</th>
+<th class="text-right py-stack-md px-stack-md text-label-md text-secondary uppercase tracking-widest font-bold">Success</th>
+<th class="text-right py-stack-md px-stack-md text-label-md text-secondary uppercase tracking-widest font-bold">Failures</th>
+<th class="text-left py-stack-md px-stack-md text-label-md text-secondary uppercase tracking-widest font-bold">Status</th>
+<th class="py-stack-md px-stack-md"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface transition-colors">
+<td class="py-stack-md px-stack-md">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<div>
+<p class="font-semibold text-on-surface text-body-md">q4_user_metrics_v2.csv</p>
+<p class="text-xs text-outline font-mono-data">ID: 8849-AF21</p>
+</div>
+</div>
+</td>
+<td class="py-stack-md px-stack-md text-body-sm text-on-surface-variant">Oct 24, 2023 · 14:22</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm">450,200</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-primary font-semibold">450,200</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-outline">0</td>
+<td class="py-stack-md px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#E8F5E9] text-[#2E7D32] border border-[#C8E6C9] uppercase">Success</span>
+</td>
+<td class="py-stack-md px-stack-md text-right">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors text-outline">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface transition-colors">
+<td class="py-stack-md px-stack-md">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<div>
+<p class="font-semibold text-on-surface text-body-md">customer_leads_import_final.xlsx</p>
+<p class="text-xs text-outline font-mono-data">ID: 9012-XB44</p>
+</div>
+</div>
+</td>
+<td class="py-stack-md px-stack-md text-body-sm text-on-surface-variant">Oct 23, 2023 · 09:15</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm">12,500</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-primary font-semibold">12,482</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-error font-semibold">18</td>
+<td class="py-stack-md px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#FFF8E1] text-[#F57F17] border border-[#FFECB3] uppercase">Partial</span>
+</td>
+<td class="py-stack-md px-stack-md text-right">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors text-outline">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface transition-colors">
+<td class="py-stack-md px-stack-md">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<div>
+<p class="font-semibold text-on-surface text-body-md">legacy_system_dump.json</p>
+<p class="text-xs text-outline font-mono-data">ID: 1142-CC90</p>
+</div>
+</div>
+</td>
+<td class="py-stack-md px-stack-md text-body-sm text-on-surface-variant">Oct 22, 2023 · 18:45</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm">88,040</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-primary font-semibold">0</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-error font-semibold">88,040</td>
+<td class="py-stack-md px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#FFEBEE] text-[#C62828] border border-[#FFCDD2] uppercase">Failed</span>
+</td>
+<td class="py-stack-md px-stack-md text-right">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors text-outline">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface transition-colors">
+<td class="py-stack-md px-stack-md">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<div>
+<p class="font-semibold text-on-surface text-body-md">api_sync_logs_internal.csv</p>
+<p class="text-xs text-outline font-mono-data">ID: 2231-LL12</p>
+</div>
+</div>
+</td>
+<td class="py-stack-md px-stack-md text-body-sm text-on-surface-variant">Oct 22, 2023 · 12:01</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm">5,200</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-primary font-semibold">5,200</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-outline">0</td>
+<td class="py-stack-md px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#E8F5E9] text-[#2E7D32] border border-[#C8E6C9] uppercase">Success</span>
+</td>
+<td class="py-stack-md px-stack-md text-right">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors text-outline">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface transition-colors">
+<td class="py-stack-md px-stack-md">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<div>
+<p class="font-semibold text-on-surface text-body-md">marketing_automation_export_oct.csv</p>
+<p class="text-xs text-outline font-mono-data">ID: 7712-QQ55</p>
+</div>
+</div>
+</td>
+<td class="py-stack-md px-stack-md text-body-sm text-on-surface-variant">Oct 21, 2023 · 16:55</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm">1,024,500</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-primary font-semibold">1,024,499</td>
+<td class="py-stack-md px-stack-md text-right font-mono-data text-body-sm text-error font-semibold">1</td>
+<td class="py-stack-md px-stack-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-[#FFF8E1] text-[#F57F17] border border-[#FFECB3] uppercase">Partial</span>
+</td>
+<td class="py-stack-md px-stack-md text-right">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors text-outline">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-surface-container-low px-stack-md py-stack-sm border-t border-outline-variant flex items-center justify-between">
+<p class="text-body-sm text-on-surface-variant">Showing <span class="font-semibold">1 to 5</span> of 1,284 entries</p>
+<div class="flex items-center gap-unit">
+<button class="p-2 text-outline hover:bg-surface-container-high rounded disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center bg-primary text-white font-bold rounded-md text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-high text-on-surface rounded-md text-xs">2</button>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-high text-on-surface rounded-md text-xs">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="w-8 h-8 flex items-center justify-center hover:bg-surface-container-high text-on-surface rounded-md text-xs">257</button>
+<button class="p-2 text-outline hover:bg-surface-container-high rounded">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Contextual Help / System Status - Glassmorphism touch -->
+<div class="mt-gutter grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="p-stack-md bg-white/60 backdrop-blur-md border border-outline-variant rounded-xl flex items-start gap-stack-md">
+<div class="p-2 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">info</span>
+</div>
+<div>
+<h4 class="text-body-md font-bold text-on-surface mb-1">Partial Imports</h4>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Files marked as "Partial" contain valid rows that were successfully imported while skipped rows were logged due to validation errors. Check the error logs to rectify and re-upload failed entries.</p>
+</div>
+</div>
+<div class="p-stack-md bg-white/60 backdrop-blur-md border border-outline-variant rounded-xl flex items-start gap-stack-md">
+<div class="p-2 bg-secondary/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary">bolt</span>
+</div>
+<div>
+<h4 class="text-body-md font-bold text-on-surface mb-1">Auto-cleanup Policy</h4>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Detailed row-level logs are retained for 90 days. Summary data is kept indefinitely for your workspace reporting and audit trails.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interactions for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Future expansion: open detail view
+                console.log('Opening file details...');
+            });
+            row.style.cursor = 'pointer';
+        });
+
+        // Search highlight simulation
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const text = row.querySelector('p.font-semibold').textContent.toLowerCase();
+                row.style.display = text.includes(val) ? '' : 'none';
+            });
+        });
+    </script>
+</body></html>

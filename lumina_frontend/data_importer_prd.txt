@@ -1,0 +1,30 @@
+# Product Requirement Document (PRD): Web-Based Excel/CSV Data Importer
+
+## 1. Project Summary
+**Project Name:** Data Import Automation Web App
+**Description:** A web platform for uploading and automatically importing spreadsheet files (Excel/CSV) into a system database securely and efficiently.
+**Goals:** Reduce manual input time, minimize human error, and provide reliable validation.
+
+## 2. User Personas
+- **Admin / Data Operator:** Responsible for periodic uploads and monitoring.
+- **System / Developer:** Requires clean data structure and validation logs.
+
+## 3. Functional Requirements
+- **Authentication:** Secure login for authorized operators.
+- **Upload Module:** Drag-and-drop area, supporting .csv, .xls, .xlsx (max 10MB).
+- **Data Mapping:** Header identification and mapping Excel columns to database fields.
+- **Validation:** Type checking, required fields, and duplicate checks.
+- **Preview & Error Handling:** Preview 5-10 rows, specific error reporting (row-level), and skip/cancel options.
+- **Import History:** Log of filename, date, success/fail counts, and status.
+
+## 4. User Workflow
+Login -> Upload -> Mapping -> Validation -> Preview/Error Report -> Process -> History.
+
+## 5. Non-Functional Requirements
+- **Performance:** Fast processing for up to 5,000 rows.
+- **Security:** Temporary file deletion after processing.
+- **Responsiveness:** Optimized for Desktop/Laptop.
+
+## 6. Design Preferences
+- Simple, function-first frontend.
+- Soft green color theme.

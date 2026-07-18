@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "on-secondary-container": "#5e6462",
+                        "primary-container": "#5a7d5d",
+                        "secondary-fixed": "#dfe4e1",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#456648",
+                        "secondary-container": "#dce1de",
+                        "primary-fixed-dim": "#abd0ab",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#424841",
+                        "outline-variant": "#c2c8bf",
+                        "on-background": "#0b1c30",
+                        "inverse-primary": "#abd0ab",
+                        "on-primary-container": "#f7fff2",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "inverse-surface": "#213145",
+                        "primary": "#426446",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#2d4e32",
+                        "on-surface": "#0b1c30",
+                        "secondary": "#5a605d",
+                        "outline": "#727971",
+                        "surface-dim": "#cbdbf5",
+                        "on-secondary-fixed": "#171d1b",
+                        "secondary-fixed-dim": "#c2c8c5",
+                        "on-tertiary-fixed": "#111f13",
+                        "tertiary-fixed-dim": "#bacbb8",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#506050",
+                        "tertiary-container": "#687968",
+                        "on-tertiary-container": "#f7fff3",
+                        "surface-variant": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#c6ecc6",
+                        "on-primary-fixed": "#01210a",
+                        "on-tertiary-fixed-variant": "#3b4b3c",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#424846",
+                        "inverse-on-surface": "#eaf1ff",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#eff4ff",
+                        "tertiary-fixed": "#d6e7d3",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack-lg": "32px",
+                        "stack-md": "16px",
+                        "margin-desktop": "40px",
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "margin-mobile": "16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "mono-data": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "mono-data": ["13px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+            overflow-x: hidden;
+        }
+        .dropzone-dashed {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='4' ry='4' stroke='%23727971' stroke-width='2' stroke-dasharray='8%2c 8' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+        }
+        .dropzone-active {
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='4' ry='4' stroke='%23426446' stroke-width='3' stroke-dasharray='12%2c 4' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+            background-color: rgba(171, 208, 171, 0.1);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- SideNavBar Shell -->
+<nav class="flex flex-col h-full py-stack-md px-stack-sm h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-surface-dim border-r border-outline-variant dark:border-outline z-50">
+<div class="mb-stack-lg px-stack-sm flex items-center gap-stack-sm">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">data_object</span>
+</div>
+<div>
+<h1 class="font-display text-headline-md font-bold text-primary dark:text-inverse-primary leading-tight">Lumina Data</h1>
+<p class="text-xs text-on-surface-variant font-medium opacity-70">Data Operations</p>
+</div>
+</div>
+<div class="flex-grow flex flex-col gap-1">
+<!-- Upload (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container dark:bg-primary-container text-on-secondary-container dark:text-on-primary-container font-semibold transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+<span>Upload</span>
+</a>
+<!-- History -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>History</span>
+</a>
+<!-- Settings -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</div>
+<div class="mt-auto border-t border-outline-variant pt-stack-md px-stack-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a data scientist in a corporate setting, soft high-key lighting, focused gaze, minimalist background in sage and white tones, very clean and modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfuTnHH44CY7AzwLTKwNbbYoZ_3E9l_39_D-7IUhpRiZ7ZV-NfY81fWGrSoSywTuf-Xu5YWyvDRkGUm_Pt-sHJKkCo_PGSBFadCMYOn5kXFW3rXiEBHPvsD4NqlnE--0o7qIqugE9CKBbdjXD5tMKVCiYDAvr7JR2ZX8l3f2FHEv5rUT33ZZ0ne6pBbnY_77MWnOo0ACvfM_BIeS_hkYcU1pfVk9iksjf1S3fazjBGcJGNWtj6T1JWAGsQBZLyCsTZelmrXmfzH1Oe"/>
+</div>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface text-sm">Alex Chen</span>
+<span class="text-xs text-on-surface-variant">Admin Level</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full sticky top-0 z-40 bg-surface-container-lowest dark:bg-surface border-b border-outline-variant dark:border-outline backdrop-blur-sm bg-opacity-90">
+<div class="flex items-center gap-stack-md">
+<h2 class="font-headline-lg text-headline-lg font-black text-primary dark:text-inverse-primary">Lumina Data</h2>
+<nav class="hidden md:flex ml-stack-lg gap-stack-md h-full">
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors flex items-center h-16" href="#">Dashboard</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors flex items-center h-16" href="#">Workspaces</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-1"></div>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container border border-outline-variant cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="Profile avatar for a business user, clean minimalist portrait, soft professional lighting, modern corporate aesthetic with a neutral color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr5wj9RT3FjnFYy_jKVsaWH9M5UvXzL5r-4j3X0cBZF3VnQ0yHWnFM-GRUVTe4dxnlIjHXw20uS2xHzeuw60xQoa7LRmdxVCMmONjkzpwyu3ojZJ6FOtR5YPFwamd9Hr4uVvcg1bTy3NfZ5Ybpw7bj604vLSV1ubFMaOzt_MSWE-fQTBM_L3FGx-XOyte2Ob6AOD-QGJynR-_XheC_6NHPAaAjwufoUi70dgLDnmjyb8TLxCM7UiZYyHLxizLhbYMAtvrKdfAjkPhU"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-grow flex flex-col p-stack-lg max-w-[1200px] mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-stack-lg">
+<h3 class="font-display text-display text-primary mb-1">Import Dataset</h3>
+<p class="text-on-surface-variant font-body-md">Ingest new data pipelines into your workspace for immediate analysis.</p>
+</div>
+<!-- Upload Area -->
+<section class="flex-grow flex flex-col items-center justify-center p-stack-lg bg-surface-container-lowest rounded-xl border border-outline-variant">
+<div class="w-full max-w-2xl aspect-[16/9] dropzone-dashed rounded-xl flex flex-col items-center justify-center cursor-pointer transition-all hover:bg-secondary-mist hover:bg-opacity-10 group" id="dropzone" onclick="document.getElementById('fileInput').click()">
+<input accept=".csv,.xls,.xlsx" class="hidden" id="fileInput" type="file"/>
+<div class="p-6 bg-primary-fixed rounded-full mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[48px] text-primary" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h4 class="font-headline-md text-on-surface mb-2">Drag and drop your Excel or CSV file here</h4>
+<p class="text-on-surface-variant">or <span class="text-primary font-semibold underline underline-offset-4">click to browse</span> your local storage</p>
+<div class="mt-12 flex flex-wrap justify-center gap-6 text-sm text-on-surface-variant opacity-80">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span>CSV, XLS, XLSX</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span>Max size: 10MB</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+<span>Secure encryption</span>
+</div>
+</div>
+</div>
+<!-- Process Tip -->
+<div class="mt-8 p-4 bg-surface-container rounded-lg border border-outline-variant flex gap-4 max-w-2xl">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<div>
+<p class="font-semibold text-sm text-on-surface">Did you know?</p>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">You can directly map column headers to your data schema in the next step. Ensure your first row contains the property names for the fastest processing.</p>
+</div>
+</div>
+</section>
+<!-- Recent Uploads Summary -->
+<section class="mt-stack-lg">
+<div class="flex items-center justify-between mb-4">
+<h5 class="font-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                        Recent Uploads
+                    </h5>
+<button class="text-sm font-semibold text-primary hover:underline">View all history</button>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-surface-container text-on-surface-variant">
+<tr>
+<th class="px-6 py-3 font-label-md text-label-md uppercase tracking-wider">File Name</th>
+<th class="px-6 py-3 font-label-md text-label-md uppercase tracking-wider">Status</th>
+<th class="px-6 py-3 font-label-md text-label-md uppercase tracking-wider">Records</th>
+<th class="px-6 py-3 font-label-md text-label-md uppercase tracking-wider">Date</th>
+<th class="px-6 py-3 font-label-md text-label-md uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface transition-colors cursor-default">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed-dim flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+</div>
+<span class="font-medium text-on-surface">q4_sales_report_v2.csv</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[11px] font-bold uppercase tracking-tight">Processed</span>
+</td>
+<td class="px-6 py-4 font-mono-data text-on-surface-variant">12,450</td>
+<td class="px-6 py-4 text-on-surface-variant text-sm">Oct 24, 2:45 PM</td>
+<td class="px-6 py-4 text-right">
+<button class="text-on-surface-variant hover:text-primary p-1">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface transition-colors cursor-default">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed-dim flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+</div>
+<span class="font-medium text-on-surface">user_analytics_final.xlsx</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-primary">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-semibold">Uploading... 84%</span>
+</div>
+</td>
+<td class="px-6 py-4 font-mono-data text-on-surface-variant">--</td>
+<td class="px-6 py-4 text-on-surface-variant text-sm">Just now</td>
+<td class="px-6 py-4 text-right">
+<button class="text-error hover:text-red-700 p-1">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface transition-colors cursor-default">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-fixed-dim flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="description">description</span>
+</div>
+<span class="font-medium text-on-surface">error_log_debug.csv</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container text-[11px] font-bold uppercase tracking-tight">Failed</span>
+</td>
+<td class="px-6 py-4 font-mono-data text-on-surface-variant">0</td>
+<td class="px-6 py-4 text-on-surface-variant text-sm">Oct 23, 11:20 AM</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline text-sm font-semibold">Retry</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Footer Tonal Hint -->
+<footer class="h-12 border-t border-outline-variant flex items-center justify-between px-margin-desktop text-xs text-on-surface-variant opacity-60">
+<p>© 2024 Lumina Data Inc. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="hover:text-primary" href="#">System Status</a>
+<a class="hover:text-primary" href="#">API Documentation</a>
+</div>
+</footer>
+</div>
+<!-- Drag & Drop Logic -->
+<script>
+        const dropzone = document.getElementById('dropzone');
+        
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, () => {
+                dropzone.classList.remove('dropzone-dashed');
+                dropzone.classList.add('dropzone-active');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, () => {
+                dropzone.classList.remove('dropzone-active');
+                dropzone.classList.add('dropzone-dashed');
+            }, false);
+        });
+
+        dropzone.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            if(files.length > 0) {
+                const file = files[0];
+                alert(`File detected: ${file.name}\nSize: ${(file.size / 1024 / 1024).toFixed(2)} MB\n\nStarting validation process...`);
+                // In a real app, logic to start the upload would go here
+            }
+        }
+
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            handleFiles(this.files);
+        });
+    </script>
+</body></html>
